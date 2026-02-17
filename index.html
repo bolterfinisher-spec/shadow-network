@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shadow Network</title>
+<style>
+body {
+  background:black;
+  color:#00ff00;
+  font-family:monospace;
+  text-align:center;
+  margin-top:100px;
+}
+
+input, button {
+  background:black;
+  color:#00ff00;
+  border:1px solid #00ff00;
+  padding:10px;
+  margin:5px;
+}
+
+#chat {
+  display:none;
+}
+</style>
+</head>
+<body>
+
+<h1>SHADOW NETWORK</h1>
+
+<div id="login">
+
+<input id="username" placeholder="Username"><br>
+<input id="password" type="password" placeholder="Password"><br>
+
+<button onclick="login()">ENTER</button>
+
+<p id="status"></p>
+
+</div>
+
+<div id="chat">
+
+<h2>ACCESS GRANTED</h2>
+
+<p>Welcome to the secret network.</p>
+
+</div>
+
+<script>
+
+const users = {
+  "admin": "1234",
+  "ghost": "dark",
+  "operator": "shadow"
+};
+
+function login(){
+
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+
+  if(users[u] && users[u] === p){
+
+    document.getElementById("login").style.display="none";
+    document.getElementById("chat").style.display="block";
+
+  }else{
+
+    document.getElementById("status").innerText="ACCESS DENIED";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
